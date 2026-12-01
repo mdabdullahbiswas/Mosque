@@ -78,6 +78,42 @@ body{background:var(--bg);color:var(--tx);font-family:var(--ui);overflow:hidden}
 .r1 .nm{font-weight:800;font-size:7.2cqw;line-height:1}.r1 svg.ar{width:100%;height:auto;max-height:100%}
 .bd .tm{color:#ff2a2a;font-size:9.4cqw;line-height:1;display:flex;justify-content:flex-end}
 .ft{flex:0 0 4%;display:flex;align-items:center;justify-content:center;color:#ff3b30;font-size:3.6cqw;font-weight:600;text-align:center}
+
+/* ===== হ্যালো শপ স্টাইল বোর্ড (board2) ===== */
+#boardView2{position:fixed;inset:0;background:#000;display:none;z-index:1}
+:root[data-layout=board2] #clockView,:root[data-layout=board2] .pat{display:none}
+:root[data-layout=board2] #boardView2{display:block}
+:root[data-layout=board2] nav{opacity:.3}
+:root[data-layout=board2] nav:hover,:root[data-layout=board2] nav:focus-within{opacity:1}
+.b2{container-type:size;width:min(100vw,calc(100vh*.5625));height:min(100vh,calc(100vw*1.7778));margin:0 auto;position:relative;overflow:hidden;font-family:var(--bn);color:#ffa31a;background:#000}
+.b2 .arch2{position:absolute;left:0;top:0;width:100%;height:21%;display:block}
+.b2 .mn{position:absolute;top:20.5%;height:79%;width:10.4cqw}
+.b2 .mn svg{display:block;width:100%;height:100%}
+.b2 .mn.l{left:1.6cqw}.b2 .mn.r{right:1.6cqw;transform:scaleX(-1)}
+.b2 .sg{height:.92em;width:.58em;margin:0 .06em;vertical-align:baseline}
+.b2 .sg.c{width:.26em;margin:0}
+.b2 .sg polygon{opacity:.12}
+.b2 .sg polygon.on{opacity:1;filter:drop-shadow(0 0 .08em currentColor)}
+.b2 .sg circle{opacity:1}
+.b2i{position:relative;height:100%;display:flex;flex-direction:column;padding:0 13.5cqw 1.2cqh}
+.b2 .h2{flex:0 0 21%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:.6cqh;font-weight:800;line-height:1.18;color:#ffa31a;white-space:nowrap}
+.b2 .h2 .e2,.b2 .h2 .a2{font-size:3.1cqw}
+.b2 .t2{flex:0 0 12.5%;display:flex;align-items:center;justify-content:flex-start;color:#ff2a2a;font-size:18.5cqw;line-height:1;padding-left:.5cqw}
+.b2 .t2 small{font-size:.4em;align-self:flex-end;margin:0 0 .12em .12em;line-height:1}
+.b2 .bn2{position:absolute;right:12.5cqw;top:21.4%;text-align:right;color:#ff2a2a;font:700 2.8cqw/1.15 var(--ui);z-index:2}
+.b2 .dt2{flex:0 0 7%;display:flex;align-items:center;justify-content:space-between;color:#1fe03a;font-size:9cqw;line-height:1}
+.b2 .dt2 b{font-size:3cqw;font-weight:600;color:#ff2a2a;margin:0 .6cqw}
+.b2 .dt2 .g{display:inline-flex}
+.b2 .wk2{flex:0 0 3.6%;display:flex;justify-content:space-between;align-items:center;color:#ff2a2a;font-size:3.3cqw;font-weight:600;padding:0 1cqw}
+.b2 .wk2 span{opacity:.75}.b2 .wk2 .cur{opacity:1;text-decoration:underline;text-underline-offset:.6cqw}
+.b2 .tt2{flex:0 0 4.6%;display:flex;align-items:center;justify-content:center;color:#ffa31a;font-size:5.2cqw;font-weight:800}
+.b2 .rw2{flex:1;min-height:0;display:flex;flex-direction:column}
+.b2 .r2{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr .68fr 1.07fr;align-items:center;gap:1.6cqw;padding:0 1cqw;border-radius:2cqw}
+.b2 .r2.on{background:rgba(255,163,26,.14);box-shadow:0 0 0 .3cqw #ffa31a inset}
+.b2 .r2 .nm{font-weight:800;font-size:7.8cqw;line-height:1;white-space:nowrap}
+.b2 .r2 svg.ar{width:100%;height:auto;max-height:100%}
+.b2 .r2 .tm{color:#ff2a2a;font-size:7.6cqw;line-height:1;display:flex;justify-content:flex-end;align-items:center}
+.b2 .f2{flex:0 0 4%;display:flex;align-items:center;justify-content:center;color:#ff2a2a;font-weight:700;text-align:center;line-height:1.1}
 .off{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:flex-end;justify-content:flex-end;padding:20px;color:#333;font-family:var(--bn);font-size:18px}
 .off.show{display:flex}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.6))}
@@ -125,6 +161,7 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
 </div>
 
 <div id="boardView"><div class="bd" id="board"></div></div>
+<div id="boardView2"><div class="b2" id="board2"></div></div>
 
 <div class="off" id="off">স্ক্রিন বন্ধ আছে · <span id="offt" style="margin-left:8px"></span></div>
 
@@ -142,13 +179,15 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
   <section><h2>মসজিদের তথ্য</h2>
     <label>মসজিদের নাম</label><input id="name">
     <label>ঠিকানা</label><input id="addr">
+    <label>স্থাপিত (ঐচ্ছিক, হ্যালো শপ বোর্ডে দেখাবে)</label><input id="est" placeholder="যেমন: স্থাপিত: ১৯৭৮ ইং">
+    <div class="g2"><div><label>ব্র্যান্ড লেখা (ঐচ্ছিক)</label><input id="brand"></div><div><label>ফোন নম্বর (ঐচ্ছিক)</label><input id="phone"></div></div>
     <div class="g2"><div><label>অক্ষাংশ</label><input type="number" step="0.0001" id="lat"></div><div><label>দ্রাঘিমাংশ</label><input type="number" step="0.0001" id="lng"></div></div>
     <div class="g2"><div><label>ভাষা</label><select id="lang"><option value="both">বাংলা + আরবি</option><option value="bn">শুধু বাংলা</option></select></div>
     <div><label>থিম</label><select id="theme"><option value="green">গাঢ় সবুজ + সোনালি</option><option value="navy">নেভি + সোনালি</option><option value="black">কালো + সোনালি</option><option value="red">কালো + লাল (LED স্টাইল)</option><option value="purple">রাজকীয় বেগুনি + সোনালি</option><option value="teal">গাঢ় ফিরোজা + সোনালি</option><option value="maroon">মেরুন + সোনালি</option><option value="amber">কালো + অ্যাম্বার (LED স্টাইল)</option><option value="sky">গাঢ় নীল + আকাশি</option><option value="light">হালকা (আইভরি + সবুজ)</option></select></div></div>
     <div class="g2"><div><label>হিজরি তারিখ সমন্বয় (দিন)</label><select id="hadj"><option>-2</option><option>-1</option><option>0</option><option>1</option><option>2</option></select></div>
     <div><label>আসরের পদ্ধতি</label><select id="asr"><option value="2">হানাফি</option><option value="1">শাফিয়ি</option></select></div></div>
     <label>সংখ্যার স্টাইল</label><select id="digits"><option value="bn">বাংলা সংখ্যা (১২:৩০)</option><option value="led">ইংরেজি ডিজিটাল LED (12:30)</option></select>
-    <label>লেআউট</label><select id="layout"><option value="modern">আধুনিক (ল্যান্ডস্কেপ)</option><option value="board">ঐতিহ্যবাহী LED বোর্ড (পোর্ট্রেট)</option></select>
+    <label>লেআউট</label><select id="layout"><option value="modern">আধুনিক (ল্যান্ডস্কেপ)</option><option value="board">ঐতিহ্যবাহী LED বোর্ড (পোর্ট্রেট)</option><option value="board2">হ্যালো শপ স্টাইল বোর্ড (পোর্ট্রেট)</option></select>
     <div class="g2"><div><label>বোর্ডে কোন সময়</label><select id="boardTime"><option value="jamaat">জামাতের সময়</option><option value="adhan">আজানের সময়</option></select></div><div><label>জুমার জামাত (দুপুর)</label><input type="time" id="jumaa"></div></div>
   </section>
 
@@ -176,7 +215,7 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
 <div class="toast" id="toast">সেভ হয়েছে</div>
 
 <script>
-const D={name:'বায়তুল আমান জামে মসজিদ',addr:'মিরপুর-১০, ঢাকা',lat:23.8103,lng:90.4125,lang:'both',digits:'bn',layout:'modern',boardTime:'jamaat',jumaa:'13:15',theme:'green',hadj:0,asr:2,screenOn:true,auto:false,preMin:20,postMin:30,shift:0,
+const D={name:'বায়তুল আমান জামে মসজিদ',addr:'মিরপুর-১০, ঢাকা',lat:23.8103,lng:90.4125,lang:'both',digits:'bn',layout:'modern',est:'',brand:'Hello Shop',phone:'01914-807384',boardTime:'jamaat',jumaa:'13:15',theme:'green',hadj:0,asr:2,screenOn:true,auto:false,preMin:20,postMin:30,shift:0,
 adj:{fajr:0,dhuhr:4,asr:0,maghrib:2,isha:0},jam:{fajr:20,dhuhr:15,asr:15,maghrib:5,isha:15},
 ann:['আগামী শুক্রবার জুমার খুতবা শুরু দুপুর ১:১৫ মিনিটে']};
 let S=JSON.parse(JSON.stringify(D));
@@ -205,7 +244,7 @@ function calc(date){
  const asrT=noon+Math.acos((Math.sin(asrA*R)-Math.sin(lat*R)*Math.sin(dec*R))/(Math.cos(lat*R)*Math.cos(dec*R)))/R/15;
  const h={fajr:noon-ha(18),sunrise:noon-ha(.833),dhuhr:noon,asr:asrT,maghrib:noon+ha(.833),isha:noon+ha(18)};
  const mk=(hr,m)=>{const x=new Date(date);x.setHours(0,0,0,0);x.setMinutes(Math.round(hr*60+(m||0)));return x};
- const o={sunrise:mk(h.sunrise,0)};
+ const o={sunrise:mk(h.sunrise,0),sunset:mk(h.maghrib,0)};
  PR.forEach(([k])=>o[k]=mk(h[k],S.adj[k]));
  return o}
 
@@ -250,6 +289,7 @@ function render(){
  if($('rows').dataset.h!==html){$('rows').innerHTML=html;$('rows').dataset.h=html}
  $('mname').textContent=S.name;$('maddr').textContent=S.addr;
  if(S.layout==='board')drawBoard(now,T,jt,nxt);
+ if(S.layout==='board2')drawBoard2(now,T,jt,nxt);
 }
 function showCard(){
  const it=items(),c=it[cardI%it.length];cardI++;
@@ -274,10 +314,60 @@ function drawBoard(now,T,jt,nxt){
  '<div class="tmL">'+led(e12(now))+'<small>'+led(p2(now.getSeconds()))+'</small></div>'+
  '<div class="dt"><b>তারিখ</b><span class="g">'+led(p2(now.getDate()))+'</span><b>মাস</b><span class="g">'+led(p2(now.getMonth()+1))+'</span><b>বছর</b><span class="g">'+led(String(now.getFullYear()).slice(2))+'</span></div>'+
  '<div class="wk">'+wk+'</div><div class="ttl">নামাজের সময়সূচি</div><div class="rw">'+rows+'</div><div class="ft">'+esc(msg)+'</div></div>'}
+
+/* ===== হ্যালো শপ স্টাইল বোর্ড: কালো + কমলা/সোনালি নকশা + লাল LED সময় ===== */
+const SG2={a:'9,3 47,3 41,11 15,11',f:'3,5 12,14 12,44 3,49',b:'53,5 44,14 44,44 53,49',g:'6,52 12,47.5 44,47.5 50,52 44,56.5 12,56.5',e:'3,55 12,60 12,82 3,91',c:'53,55 44,60 44,82 53,91',d:'9,93 47,93 41,85 15,85'};
+const SEG2=Object.assign({},SEG,{' ':''});
+const led2=(s,blank)=>String(s).replace(/\d|:| /g,c=>{
+ if(c===':')return '<svg class="sg c" viewBox="0 0 20 96" preserveAspectRatio="none"><circle cx="10" cy="34" r="6"/><circle cx="10" cy="64" r="6"/></svg>';
+ if(c===' '&&blank)return '<svg class="sg" style="visibility:hidden" viewBox="0 0 56 96"></svg>';
+ return '<svg class="sg" viewBox="0 0 56 96" preserveAspectRatio="none">'+Object.keys(SG2).map(k=>'<polygon points="'+SG2[k]+'"'+(SEG2[c].includes(k)?' class="on"':'')+'/>').join('')+'</svg>'});
+const e12b=d=>{const h=d.getHours()%12||12;return (h<10?' ':'')+h+':'+String(d.getMinutes()).padStart(2,'0')};
+const ORG='#ffa31a';
+const star=(cx,cy,R,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return '<polygon points="'+p.join(' ')+'"/>'};
+/* ওপরের নকশা: ফুলেল প্যানেল + সূচালো খিলান + ক্যালিগ্রাফি */
+const ARCH2=(()=>{
+ const petals=[0,72,144,216,288].map(a=>'<ellipse rx="2.4" ry="4.8" cy="-4.8" transform="rotate('+a+')"/>').join('');
+ const pat='<pattern id="fl2" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="none" stroke="'+ORG+'" stroke-width=".75"><g transform="translate(7,7)"><circle r="1.5"/>'+petals+'</g><g transform="translate(18,18) scale(.7)"><circle r="1.5"/>'+petals+'</g><path d="M7,7C15,3 21,10 18,18M18,18C14,25 6,22 7,14"/><ellipse cx="20" cy="5" rx="1.6" ry="3.4" transform="rotate(45 20 5)"/><ellipse cx="4" cy="20" rx="1.6" ry="3.4" transform="rotate(45 4 20)"/></g></pattern>';
+ const clip='<clipPath id="oc2"><path d="M0,0H300V114H254V82C254,62 200,58 150,28C100,58 46,62 46,82V114H0Z"/></clipPath>';
+ const med=(x,t)=>'<ellipse cx="'+x+'" cy="34" rx="21" ry="14" fill="#000" stroke="'+ORG+'" stroke-width="1.4"/><ellipse cx="'+x+'" cy="34" rx="17.5" ry="10.8" fill="none" stroke="'+ORG+'" stroke-width=".6"/><text x="'+x+'" y="40" text-anchor="middle" font-size="16" fill="'+ORG+'" font-family="Amiri,serif">'+t+'</text>';
+ return '<svg class="arch2" viewBox="0 0 300 114" preserveAspectRatio="none"><defs>'+pat+clip+'</defs><rect width="300" height="114" fill="url(#fl2)" clip-path="url(#oc2)" opacity=".8"/>'+
+ '<path d="M46,114V82C46,62 100,58 150,28C200,58 254,62 254,82V114" fill="none" stroke="'+ORG+'" stroke-width="2.2"/>'+
+ '<path d="M53,114V84C53,66 104,62 150,36C196,62 247,66 247,84V114" fill="none" stroke="'+ORG+'" stroke-width=".9"/>'+
+ '<path d="M0,112.5H46M254,112.5H300" stroke="'+ORG+'" stroke-width="1.2"/>'+med(38,'مُحَمَّد')+med(262,'اللّٰه')+
+ '<text x="150" y="52" text-anchor="middle" font-size="10" fill="'+ORG+'" font-family="Amiri,serif">بِسْمِ اللَّهِ</text>'+
+ '<text x="150" y="66" text-anchor="middle" font-size="9" fill="'+ORG+'" font-family="Amiri,serif">لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ</text></svg>'})();
+/* দুই পাশের মিনার */
+const MIN2=(()=>{
+ let g='<path d="M24,5A13,13 0 1 0 24,29A12.5,12.5 0 0 1 24,5Z"/>'+star(31,17,4.2,1.8)+'<rect x="19" y="28" width="2" height="9"/>'+
+  '<path d="M20,34C21,40 33,46 33,62H7C7,46 19,40 20,34Z"/><rect x="5" y="62" width="30" height="6" rx="1.5"/><rect x="3" y="68" width="34" height="14" rx="2"/>';
+ let k='<path d="M9,82V70M17,82V70M23,82V70M31,82V70" stroke="#6b3a00" stroke-width="1.4"/>';
+ for(let i=0;i<6;i++){const y=88+i*72;
+  g+='<rect x="4" y="'+y+'" width="32" height="6" rx="2"/><rect x="9" y="'+(y+6)+'" width="22" height="60"/><rect x="6" y="'+(y+60)+'" width="28" height="5" rx="2"/>';
+  k+='<path d="M15,'+(y+54)+'V'+(y+22)+'A5,5 0 0 1 25,'+(y+22)+'V'+(y+54)+'Z" fill="#000"/><path d="M12.5,'+(y+8)+'V'+(y+58)+'M27.5,'+(y+8)+'V'+(y+58)+'" stroke="#c87a00" stroke-width=".8" fill="none"/>'}
+ g+='<rect x="1" y="520" width="38" height="10" rx="2"/>';
+ return '<svg viewBox="0 0 40 530" preserveAspectRatio="none"><g fill="'+ORG+'">'+g+'</g>'+k+'</svg>'})();
+function drawBoard2(now,T,jt,nxt){
+ const wn=['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র'],gd=[6,0,1,2,3,4,5];
+ const wk=gd.map((g,i)=>'<span'+(g===now.getDay()?' class="cur"':'')+'>'+wn[i]+'</span>').join('');
+ const def=[['fajr','ফজর','الفجر'],['dhuhr','যোহর','الظهر'],['asr','আছর','العصر'],['maghrib','মাগরিব','المغرب'],['isha','এশা','العشاء'],['jum','জুম’আ','الجمعة'],['sun','সূর্যোদয়','طلوع الشمس'],['set','সূর্যাস্ত','غروب الشمس']];
+ const jp=(S.jumaa||'13:15').split(':'),J=new Date(now);J.setHours(+jp[0],+jp[1],0,0);
+ const rows=def.map(([k,bn,ar])=>{const d=k==='jum'?J:k==='sun'?T.sunrise:k==='set'?T.sunset:(S.boardTime==='adhan'?T[k]:jt(k));
+  return '<div class="r2'+(nxt[0]===k?' on':'')+'"><div class="nm">'+bn+'</div><svg class="ar" viewBox="0 0 100 40"><path d="M3,9H63V3L97,20L63,37V31H3Z" fill="none" stroke="'+ORG+'" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="26" text-anchor="middle" font-size="'+(ar.length>6?12:18)+'" fill="'+ORG+'" font-family="Amiri,serif">'+ar+'</text></svg><div class="tm">'+led2(e12b(d),true)+'</div></div>'}).join('');
+ const p2=n=>String(n).padStart(2,'0'),ft=['মসজিদে দুনিয়াবী কথা ও মোবাইল ফোন বন্ধ রাখুন',...S.ann],msg=ft[Math.floor(Date.now()/12000)%ft.length];
+ const len=[...(S.name||'')].length||1,sz=Math.min(4.8,64/(len*.56)).toFixed(2);
+ const head='<div class="h2"><div style="font-size:'+sz+'cqw">'+esc(S.name||'')+'</div>'+(S.est?'<div class="e2">'+esc(S.est)+'</div>':'')+'<div class="a2">'+esc(S.addr||'')+'</div></div>';
+ const brand=(S.brand||S.phone)?'<div class="bn2">'+esc(S.brand||'')+(S.brand&&S.phone?'<br>':'')+esc(S.phone||'')+'</div>':'';
+ $('board2').innerHTML=ARCH2+'<div class="mn l">'+MIN2+'</div><div class="mn r">'+MIN2+'</div>'+brand+
+ '<div class="b2i">'+head+
+ '<div class="t2">'+led2(e12b(now))+'<small>'+led2(p2(now.getSeconds()))+'</small></div>'+
+ '<div class="dt2"><b>তারিখ</b><span class="g">'+led2(p2(now.getDate()))+'</span><b>মাস</b><span class="g">'+led2(p2(now.getMonth()+1))+'</span><b>বছর</b><span class="g">'+led2(String(now.getFullYear()).slice(2))+'</span></div>'+
+ '<div class="wk2">'+wk+'</div><div class="tt2">নামাজের সময়সূচী</div><div class="rw2">'+rows+'</div>'+
+ '<div class="f2" style="font-size:'+([...msg].length>45?2.5:3.1)+'cqw">'+esc(msg)+'</div></div>'}
 /* প্যানেল */
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.digits=S.digits;document.documentElement.dataset.layout=S.layout}
 function fill(){
- ['name','addr','lat','lng','lang','digits','layout','boardTime','jumaa','theme','hadj','asr','preMin','postMin'].forEach(k=>$(k).value=S[k]);
+ ['name','addr','est','brand','phone','lat','lng','lang','digits','layout','boardTime','jumaa','theme','hadj','asr','preMin','postMin'].forEach(k=>$(k).value=S[k]);
  $('screenOn').checked=S.screenOn;$('auto').checked=S.auto;
  $('adj').innerHTML=PR.map(([k,bn])=>'<div class="g3" style="margin-top:6px"><span>'+bn+'</span><input type="number" data-a="'+k+'" value="'+S.adj[k]+'"><input type="number" data-j="'+k+'" value="'+S.jam[k]+'"></div>').join('');
  annList()}
