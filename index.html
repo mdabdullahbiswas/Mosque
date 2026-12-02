@@ -185,7 +185,7 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
 
 /* ===== বোর্ড: আরও সুন্দর + সব ঠিক জায়গায় ===== */
 :root[data-layout=board] nav,:root[data-layout=board2] nav{opacity:0;pointer-events:none;transition:opacity .35s}
-:root[data-layout=board] nav:focus-within,:root[data-layout=board2] nav:focus-within,body.navshow nav,body.pv nav{opacity:1;pointer-events:auto}
+:root[data-layout] nav:focus-within,:root[data-layout] body.navshow nav,:root[data-layout] body.pv nav{opacity:1;pointer-events:auto}
 .b2::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,110,0,.10),transparent 65%)}
 .b2 .h2>div:first-child{background:linear-gradient(180deg,#ffe08a,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1cqw rgba(255,163,26,.35))}
 .b2 .h2 .a2{color:#ffcf70;font-weight:600}
@@ -221,6 +221,33 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
 :root[data-o=portrait] .b2 .r2::before{left:-12.2cqw}:root[data-o=portrait] .b2 .r2::after{right:-12.2cqw}
 :root[data-o=portrait] .b2 .f2::before,:root[data-o=portrait] .b2 .f2::after{content:"";position:absolute;top:.25cqh;bottom:-1.3cqh;width:11cqw;background:linear-gradient(90deg,#9a5a00,#ffbe3a 30%,#ffa31a 62%,#a65f00);box-shadow:inset 0 -1.4cqw 0 #7a4400;border-radius:.6cqw}
 :root[data-o=portrait] .b2 .f2::before{left:-12.8cqw}:root[data-o=portrait] .b2 .f2::after{right:-12.8cqw}
+/* ===== প্রিমিয়াম থিম মেনু ===== */
+#fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:31;width:50px;height:50px;border-radius:50%;border:1px solid #f6dd9b;background:linear-gradient(145deg,#f8e3a6,#c9962f);color:#241a04;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 18px rgba(227,185,90,.45);transition:opacity .5s,transform .25s}
+#fab svg{width:26px;height:26px}
+body:not(.navshow) #fab{opacity:.4}
+body.navshow #fab{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+#fab:hover,#fab:focus-visible{opacity:1!important;transform:scale(1.07)}
+body.pv #fab,body.so #fab{display:none}
+#shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:86%;overflow:auto;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;border:1px solid rgba(227,185,90,.5);border-bottom:0;background:linear-gradient(180deg,#1b1a17,#0b0b0a);color:#f3efe2;box-shadow:0 -12px 40px rgba(0,0,0,.6);transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+body.so #shade{opacity:1;visibility:visible}
+body.so #sheet{transform:none;visibility:visible}
+body.so nav{display:none}
+#sheet .grip{width:44px;height:4px;border-radius:9px;background:rgba(246,221,155,.4);margin:0 auto 10px}
+#sheet header{display:flex;justify-content:space-between;align-items:center}
+#sheet h2{font-size:20px;margin:0;color:#f6dd9b}
+#sheet h3{font:600 14px var(--ui);color:#c9bd9c;margin:18px 0 10px}
+#shClose{width:38px;height:38px;border-radius:50%;border:1px solid rgba(227,185,90,.35);background:transparent;color:#f6dd9b;font-size:22px;line-height:1;cursor:pointer}
+.lays{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px}
+.opt{font:600 13px/1.35 var(--ui);color:#f3efe2;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.opt.sel{border-color:#e3b95a;background:rgba(227,185,90,.14);box-shadow:0 0 16px rgba(227,185,90,.25)}
+.pv1{width:42px;height:64px;border-radius:8px;border:1px solid rgba(255,255,255,.18)}
+.cols .opt{background:none;border:0;padding:0;box-shadow:none;font-size:12px;gap:6px}
+.dot{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.cols .opt.sel .dot{border-color:#fff;box-shadow:0 0 0 3px #e3b95a}
+#shMore{width:100%;margin-top:20px;padding:13px;border-radius:14px;border:0;font:600 16px var(--ui);color:#241a04;background:linear-gradient(145deg,#f8e3a6,#c9962f);cursor:pointer}
+#sheet button:focus-visible,#fab:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -295,6 +322,15 @@ input,select,textarea{width:100%;font:16px var(--ui);padding:10px 12px;border-ra
 </div></div>
 
 <nav><button id="bClock" class="act">ঘড়ি</button><button id="bPanel">প্যানেল</button></nav>
+<button id="fab" aria-label="থিম ও ডিজাইন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4C21 6.500 17 3 12 3Z"/><circle cx="7.500" cy="11.500" r="1"/><circle cx="10.500" cy="7.500" r="1"/><circle cx="15.500" cy="7.800" r="1"/></svg></button>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-label="থিম ও ডিজাইন">
+  <div class="grip"></div>
+  <header><h2>থিম ও ডিজাইন</h2><button id="shClose" aria-label="বন্ধ করুন">×</button></header>
+  <h3>ঘড়ির ডিজাইন</h3><div class="lays" id="shLay"></div>
+  <h3>রঙের থিম (আধুনিক ডিজাইনে)</h3><div class="cols" id="shCol"></div>
+  <button id="shMore">সব সেটিং (কন্ট্রোল প্যানেল)</button>
+</div>
 <div class="toast" id="toast">সেভ হয়েছে</div>
 
 <script>
@@ -481,6 +517,21 @@ function view(p){document.body.classList.toggle('pv',p);$('panelView').classList
 $('bClock').onclick=()=>view(false);$('bPanel').onclick=()=>view(true);
 window.addEventListener('hashchange',()=>view(location.hash==='#panel'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')view(false)});
+
+/* থিম মেনু */
+const LAYS=[['modern','আধুনিক','linear-gradient(160deg,#0b3a2e 55%,#e3b95a 56% 62%,#0d4435 63%)'],['board','LED বোর্ড','repeating-linear-gradient(180deg,#000 0 9px,#2dff3c 9px 12px)'],['board2','হ্যালো শপ','repeating-linear-gradient(180deg,#000 0 9px,#ffa31a 9px 12px)']];
+const COLS=[['green','সবুজ','#0b3a2e','#e3b95a'],['navy','নেভি','#13204a','#d9b65f'],['black','কালো','#141210','#d4a94a'],['red','লাল','#120304','#e5252a'],['purple','বেগুনি','#2c1456','#e6c36a'],['teal','ফিরোজা','#06404a','#f0c968'],['maroon','মেরুন','#4a1220','#e8c06c'],['amber','অ্যাম্বার','#0d0802','#ff9a1f'],['sky','আকাশি','#0c3a66','#7fd6ff'],['light','হালকা','#fffaf0','#14352b']];
+function drawSheet(){
+ const b=(attr,k,on,inner)=>'<button class="opt'+(on?' sel':'')+'" '+attr+'="'+k+'" aria-pressed="'+on+'">'+inner+'</button>';
+ $('shLay').innerHTML=LAYS.map(([k,n,bg])=>b('data-l',k,S.layout===k,'<span class="pv1" style="background:'+bg+'"></span>'+n)).join('');
+ $('shCol').innerHTML=COLS.map(([k,n,a,c])=>b('data-t',k,S.layout==='modern'&&S.theme===k,'<span class="dot" style="background:linear-gradient(135deg,'+a+' 50%,'+c+' 50%)"></span>'+n)).join('')}
+function sheet(o){document.body.classList.toggle('so',o);if(o){drawSheet();$('shClose').focus({preventScroll:true})}}
+function pick(ch){Object.assign(S,ch);save();fill();applyTheme();render();drawSheet();toast()}
+$('fab').onclick=()=>sheet(true);$('shade').onclick=$('shClose').onclick=()=>sheet(false);
+$('shLay').onclick=e=>{const b=e.target.closest('[data-l]');if(b){pick({layout:b.dataset.l});sheet(false)}};
+$('shCol').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pick({theme:b.dataset.t,layout:'modern'})};
+$('shMore').onclick=()=>{sheet(false);view(true)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
 
 let nvT;const showNav=()=>{document.body.classList.add('navshow');clearTimeout(nvT);nvT=setTimeout(()=>document.body.classList.remove('navshow'),4000)};
 ['pointerdown','mousemove','keydown'].forEach(e=>addEventListener(e,showNav,{passive:true}));
